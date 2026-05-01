@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 热门投资赛道早报 | 2026.05.01</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-dark: #0a0e17;
+    --bg-card: #111827;
+    --bg-card-hover: #1a2332;
+    --border: #1e293b;
+    --accent-red: #ef4444;
+    --accent-orange: #f97316;
+    --accent-amber: #f59e0b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-purple: #8b5cf6;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    padding: 60px 24px 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(239,68,68,0.08) 0%, rgba(59,130,246,0.05) 40%, transparent 70%);
+    animation: pulse-glow 8s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  .header-content { position: relative; z-index: 1; }
+  .header-emoji { font-size: 48px; margin-bottom: 12px; }
+  .header h1 {
+    font-size: 2.2em;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ef4444, #f97316, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .header .meta {
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .header .meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* Insight Banner */
+  .insight-banner {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+  }
+  .insight-banner .inner {
+    background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(59,130,246,0.08));
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+  }
+  .insight-banner h2 {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--accent-orange);
+    margin-bottom: 14px;
+  }
+  .insight-banner ul { list-style: none; }
+  .insight-banner li {
+    padding: 6px 0;
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    display: flex;
+    gap: 8px;
+  }
+  .insight-banner li::before { content: '▸'; color: var(--accent-orange); flex-shrink: 0; }
+
+  /* Cards Container */
+  .cards {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Sector Card */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(239,68,68,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+  }
+  .card.high::before { background: linear-gradient(to bottom, #ef4444, #f97316); }
+  .card.medium::before { background: linear-gradient(to bottom, #f59e0b, #eab308); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .card-rank {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 1.1em;
+    flex-shrink: 0;
+  }
+  .card.high .card-rank { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+  .card.medium .card-rank { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+
+  .card-title-area { flex: 1; }
+  .card-title {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .card-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75em;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 2px;
+  }
+  .card.high .card-signal { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+  .card.medium .card-signal { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+
+  .card-body { margin-left: 50px; }
+  .card-dynamic {
+    font-size: 0.95em;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .card-points {
+    list-style: none;
+    margin-bottom: 12px;
+  }
+  .card-points li {
+    padding: 4px 0;
+    color: var(--text-secondary);
+    font-size: 0.88em;
+    display: flex;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .card-points li::before {
+    content: '•';
+    flex-shrink: 0;
+  }
+  .card.high .card-points li::before { color: var(--accent-red); }
+  .card.medium .card-points li::before { color: var(--accent-amber); }
+
+  .card-source {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Summary Table */
+  .table-section {
+    max-width: 900px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+  }
+  .table-section h2 {
+    font-size: 1.4em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88em;
+  }
+  thead { background: rgba(239,68,68,0.08); }
+  th {
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .signal-high { color: var(--accent-red); font-weight: 600; }
+  .signal-medium { color: var(--accent-amber); font-weight: 600; }
+  .td-sector { font-weight: 600; }
+  .td-keyword { color: var(--text-secondary); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .header h1 { font-size: 1.6em; }
+    .card-body { margin-left: 0; margin-top: 12px; }
+    .card { padding: 20px; }
+    table { font-size: 0.78em; }
+    th, td { padding: 8px 10px; }
+  }
+
+  /* Animations */
+  .card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fade-in 0.5s ease forwards;
+  }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.2s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.3s; }
+  .card:nth-child(7) { animation-delay: 0.35s; }
+  .card:nth-child(8) { animation-delay: 0.4s; }
+  .card:nth-child(9) { animation-delay: 0.45s; }
+  .card:nth-child(10) { animation-delay: 0.5s; }
+
+  @keyframes fade-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <div class="header-emoji">🔥</div>
+    <h1>热门投资赛道早报</h1>
+    <div class="meta">
+      <span>📅 2026年5月1日</span>
+      <span>📊 数据覆盖：4月1日 - 4月30日</span>
+      <span>🕐 生成时间：13:09</span>
+    </div>
+  </div>
+</div>
+
+<div class="insight-banner">
+  <div class="inner">
+    <h2>🧠 5大关键洞察</h2>
+    <ul>
+      <li><strong>AI已是独立资产类别</strong> — 4月58%融资事件为AI相关，Q1占比81%；mega-fund投OpenAI/Anthropic，VC投A-C轮，分层清晰</li>
+      <li><strong>"淘金热中卖水"逻辑受捧</strong> — AI基础设施融资超越应用层，投资者押注确定性</li>
+      <li><strong>非AI赛道被挤出</strong> — AI种子轮均$210万 vs 非AI$52万（4倍溢价）</li>
+      <li><strong>具身智能进入物理验证期</strong> — 中国60天砸$50亿，"A轮=$1.72亿"成新常态</li>
+      <li><strong>能源瓶颈催生核能复兴</strong> — AI数据中心9-18GW电力缺口推动核能融资爆发</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cards">
+
+  <!-- 1. AI基础设施 -->
+  <div class="card high">
+    <div class="card-header">
+      <div class="card-rank">1</div>
+      <div class="card-title-area">
+        <div class="card-title">AI基础设施</div>
+        <div class="card-signal">🔴 信号强度：高</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">4月1,314个融资事件中，AI基础设施独占145笔，仅次于通用LLM的280笔。投资者从"造模型"转向"服务模型建造者"。DayOne Data Centers（$20亿C轮）、Nscale（$20亿C轮）等获超大额融资。</div>
+      <ul class="card-points">
+        <li>AI基础设施融资笔数超越多数非AI赛道总和</li>
+        <li>液冷系统、GPU即服务、主权AI算力成为三大子方向</li>
+        <li>英国Nscale获政府背书，建设独立于美国云厂商的主权AI算力</li>
+      </ul>
+      <div class="card-source">📎 InforCapital · Intellizence</div>
+    </div>
+  </div>
+
+  <!-- 2. AI前沿模型 -->
+  <div class="card high">
+    <div class="card-header">
+      <div class="card-rank">2</div>
+      <div class="card-title-area">
+        <div class="card-title">AI前沿模型</div>
+        <div class="card-signal">🔴 信号强度：高</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">Q1 2026全球VC融资$2,970亿创纪录，AI吸金$2,420亿占81%。OpenAI $1,220亿、Anthropic $300亿、xAI $200亿、Waymo $160亿四家占全球VC 66%。4月亚马逊再向Anthropic追加$50亿。</div>
+      <ul class="card-points">
+        <li>前沿模型资本集中度史无前例，4家吞噬2/3全球VC</li>
+        <li>Anthropic年运行营收从$90亿飙升至$300亿+</li>
+        <li>GPT-5.4、Gemini 3.1 Pro、Claude Mythos 5三大前沿模型同月验证</li>
+      </ul>
+      <div class="card-source">📎 Intellizence · Catenaa · Kersai</div>
+    </div>
+  </div>
+
+  <!-- 3. Agentic AI -->
+  <div class="card high">
+    <div class="card-header">
+      <div class="card-rank">3</div>
+      <div class="card-title-area">
+        <div class="card-title">Agentic AI（智能体）</div>
+        <div class="card-signal">🔴 信号强度：高</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">Agentic AI从概念进入企业量产阶段。43%组织已将AI智能体投入生产，79%至少有部分智能体应用。市场逻辑从"卖工具"转向"卖劳动结果"，可直接切分保险、法律、物流等行业劳动力预算。</div>
+      <ul class="card-points">
+        <li>麦肯锡预测2028年智能体可自动化70%知识工作者任务</li>
+        <li>Omni Analytics $1.2亿C轮晋升独角兽，估值$15亿</li>
+        <li>从"卖工具"到"卖结果"的商业模式变革正在发生</li>
+      </ul>
+      <div class="card-source">📎 Kersai · Catenaa</div>
+    </div>
+  </div>
+
+  <!-- 4. 人形机器人 -->
+  <div class="card high">
+    <div class="card-header">
+      <div class="card-rank">4</div>
+      <div class="card-title-area">
+        <div class="card-title">人形机器人 / 具身智能</div>
+        <div class="card-signal">🔴 信号强度：高</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">过去12个月人形机器人融资$29亿，16笔交易，中位轮次$1.11亿。Figure AI $10亿C轮占34.5%。中国60天砸$50亿，银河通用（Galbot）$3亿领跑。4月北京半马人形机器人与人类同跑。</div>
+      <ul class="card-points">
+        <li>平均A轮规模$1.72亿，相当于成长期定价</li>
+        <li>87.5%融资为后续轮，资本更愿投已验证团队</li>
+        <li>亚太占68.8%交易数量，北美占53.4%资金份额</li>
+        <li>Skild AI $14亿C轮，估值$140亿</li>
+      </ul>
+      <div class="card-source">📎 New Market Pitch · Kersai · RoboHorizon</div>
+    </div>
+  </div>
+
+  <!-- 5. 国防科技 -->
+  <div class="card high">
+    <div class="card-header">
+      <div class="card-rank">5</div>
+      <div class="card-title-area">
+        <div class="card-title">国防科技</div>
+        <div class="card-signal">🔴 信号强度：高</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">Saronic Technologies $17.5亿D轮（估值$92.5亿），国防科技史上最大融资之一，研发自主水面舰艇。Reliable Robotics $1.6亿C轮获波音战略投资，开发无人值守货运自动驾驶飞机。</div>
+      <ul class="card-points">
+        <li>国防科技从"小众情怀"进入主流VC视野</li>
+        <li>自主舰艇、无人航空、AI战场感知三大方向齐头并进</li>
+        <li>a16z领投Saronic，顶级VC视为新一代平台级赛道</li>
+      </ul>
+      <div class="card-source">📎 Intellizence · InforCapital</div>
+    </div>
+  </div>
+
+  <!-- 6. AI生物医疗 -->
+  <div class="card medium">
+    <div class="card-header">
+      <div class="card-rank">6</div>
+      <div class="card-title-area">
+        <div class="card-title">AI生物医疗</div>
+        <div class="card-signal">🟡 信号强度：中</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">4月生物科技融资$2.81亿。Ray Therapeutics $1.25亿B轮（视力恢复基因疗法）、Tortugas Neuroscience $1.06亿A轮、Serif Biomedicines $5,000万种子轮。AI技术溢出效应正加速生物科技融资回暖。</div>
+      <ul class="card-points">
+        <li>基因疗法融资规模回升至疫情前峰值水平</li>
+        <li>AI驱动医疗科技平台（AcuityMD $8,000万）获资本青睐</li>
+        <li>医疗B轮平均需18个月达标，远慢于AI基础设施6个月</li>
+      </ul>
+      <div class="card-source">📎 Catenaa · InforCapital</div>
+    </div>
+  </div>
+
+  <!-- 7. 核能/聚变 -->
+  <div class="card medium">
+    <div class="card-header">
+      <div class="card-rank">7</div>
+      <div class="card-title-area">
+        <div class="card-title">核能 / 聚变能源</div>
+        <div class="card-signal">🟡 信号强度：中</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">Blue Energy $3.8亿B轮开发预制模块化核电站。Zap Energy从纯聚变转型"聚变+裂变"双线布局。气候科技5季度$64.4亿中能源占45%（聚变3笔超$17亿）。Commonwealth Fusion Systems累计融资占全行业1/3。</div>
+      <ul class="card-points">
+        <li>微软重启三里岛核电站，亚马逊洽谈专用核电厂</li>
+        <li>美国2027年预计因AI数据中心面临9-18GW电力缺口</li>
+        <li>聚变+裂变"双栖"策略正被更多初创采用</li>
+      </ul>
+      <div class="card-source">📎 Intellizence · TechCrunch · New Market Pitch</div>
+    </div>
+  </div>
+
+  <!-- 8. 自动驾驶 -->
+  <div class="card medium">
+    <div class="card-header">
+      <div class="card-rank">8</div>
+      <div class="card-title-area">
+        <div class="card-title">自动驾驶</div>
+        <div class="card-signal">🟡 信号强度：中</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">Waymo $160亿D轮（估值$1,260亿），全球估值最高的非大模型类初创，4座美国城市已商业化运营无安全员robotaxi。Wayve $12亿D轮走"自动驾驶安卓"路线。</div>
+      <ul class="card-points">
+        <li>Waymo订单量达数百万，从技术验证进入规模商业阶段</li>
+        <li>货运自动驾驶获波音战略投资</li>
+        <li>监管环境利好，推动自动驾驶加速落地</li>
+      </ul>
+      <div class="card-source">📎 Intellizence · Kersai</div>
+    </div>
+  </div>
+
+  <!-- 9. 金融科技 -->
+  <div class="card medium">
+    <div class="card-header">
+      <div class="card-rank">9</div>
+      <div class="card-title-area">
+        <div class="card-title">金融科技</div>
+        <div class="card-signal">🟡 信号强度：中</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">4月1,314个融资事件中金融科技占36笔。Robinhood Ventures $7,500万收购OpenAI普通股，为普通投资者提供私有AI企业股权曝光渠道，金融创新与AI交叉领域出现新模式。</div>
+      <ul class="card-points">
+        <li>支付、借贷、财富科技仍为三大子方向</li>
+        <li>AI+金融交叉领域出现"私有股权民主化"新玩法</li>
+        <li>非AI金融科技种子轮正被AI赛道挤出</li>
+      </ul>
+      <div class="card-source">📎 InforCapital · Catenaa</div>
+    </div>
+  </div>
+
+  <!-- 10. 气候/清洁能源 -->
+  <div class="card medium">
+    <div class="card-header">
+      <div class="card-rank">10</div>
+      <div class="card-title-area">
+        <div class="card-title">气候 / 清洁能源科技</div>
+        <div class="card-signal">🟡 信号强度：中</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-dynamic">4月气候能源技术占35笔融资。2026Q1气候科技交易数达12笔（5季度最多），但无单笔超$5亿。Inertia Enterprises $4.5亿激光聚变、Redwood Materials $4.25亿电池回收、Fervo Energy $4.62亿增强型地热。</div>
+      <ul class="card-points">
+        <li>聚变能3笔合计超$17亿，资本最集中的气候科技方向</li>
+        <li>AI+找矿（KoBold Metals $5.37亿）代表AI与气候交叉新赛道</li>
+        <li>欧洲集中度高，家庭电气化需求驱动建筑赛道融资</li>
+      </ul>
+      <div class="card-source">📎 New Market Pitch · InforCapital</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Summary Table -->
+<div class="table-section">
+  <h2>📊 赛道热度总览</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>排名</th>
+          <th>赛道</th>
+          <th>信号</th>
+          <th>4月融资笔数</th>
+          <th>代表融资</th>
+          <th>核心关键词</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="td-sector">AI基础设施</td>
+          <td class="signal-high">🔴 高</td>
+          <td>145</td>
+          <td>DayOne $20亿 · Nscale $20亿</td>
+          <td class="td-keyword">算力 · 液冷 · 主权AI</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="td-sector">AI前沿模型</td>
+          <td class="signal-high">🔴 高</td>
+          <td>280+</td>
+          <td>OpenAI $1,220亿 · Anthropic $300亿</td>
+          <td class="td-keyword">超级轮 · 能力收敛</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="td-sector">Agentic AI</td>
+          <td class="signal-high">🔴 高</td>
+          <td>—</td>
+          <td>Omni $1.2亿独角兽</td>
+          <td class="td-keyword">企业量产 · 卖结果</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="td-sector">人形机器人</td>
+          <td class="signal-high">🔴 高</td>
+          <td>62</td>
+          <td>Figure AI $10亿 · Skild AI $14亿</td>
+          <td class="td-keyword">具身智能 · 物理验证</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="td-sector">国防科技</td>
+          <td class="signal-high">🔴 高</td>
+          <td>—</td>
+          <td>Saronic $17.5亿 · Reliable $1.6亿</td>
+          <td class="td-keyword">自主舰艇 · 无人航空</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="td-sector">AI生物医疗</td>
+          <td class="signal-medium">🟡 中</td>
+          <td>48</td>
+          <td>Ray Therapeutics $1.25亿</td>
+          <td class="td-keyword">基因疗法 · AI溢出</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="td-sector">核能/聚变</td>
+          <td class="signal-medium">🟡 中</td>
+          <td>35</td>
+          <td>Blue Energy $3.8亿</td>
+          <td class="td-keyword">模块化核电 · 数据中心供电</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="td-sector">自动驾驶</td>
+          <td class="signal-medium">🟡 中</td>
+          <td>—</td>
+          <td>Waymo $160亿 · Wayve $12亿</td>
+          <td class="td-keyword">无安全员 · 自动驾驶安卓</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="td-sector">金融科技</td>
+          <td class="signal-medium">🟡 中</td>
+          <td>36</td>
+          <td>Robinhood Ventures $7,500万</td>
+          <td class="td-keyword">私有股权民主化 · 印度市场</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td class="td-sector">气候/清洁能源</td>
+          <td class="signal-medium">🟡 中</td>
+          <td>35</td>
+          <td>Inertia $4.5亿 · Redwood $4.25亿</td>
+          <td class="td-keyword">聚变 · AI找矿 · 地热</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer">
+  📋 数据来源：InforCapital · Intellizence · Catenaa · Kersai · New Market Pitch · TechCrunch · Crunchbase News · KPMG<br>
+  📅 数据覆盖：2026-04-01 至 2026-04-30 &nbsp;|&nbsp; 🕐 生成时间：2026-05-01 13:09
+</div>
+
+</body>
+</html>
